@@ -1,18 +1,17 @@
-# 创建新用户
+# /users
 
-- **描述**: 创建新用户
-- **URL**: `/api/users`
+- **描述**: 创建用户
+- **URL**: `/api/v1/users`
 - **请求类型**: `POST`
 - **状态码**: `201`
 
 ## 请求体参数
 
-| 参数名       | 类型     | 必填 | 说明              |
-| --------- | ------ | -- | --------------- |
-| id        | string | 否  | 请求体参数 id        |
-| name      | string | 否  | 请求体参数 name      |
-| email     | string | 否  | 请求体参数 email     |
-| createdAt | string | 否  | 请求体参数 createdAt |
+| 参数名   | 类型     | 必填 | 说明          |
+| ----- | ------ | -- | ----------- |
+| id    | string | 否  | 请求体参数 id    |
+| name  | string | 否  | 请求体参数 name  |
+| email | string | 否  | 请求体参数 email |
 
 ## 请求示例
 
@@ -20,8 +19,7 @@
 {
   "id": 1,
   "name": "示例名称",
-  "email": "example@example.com",
-  "createdAt": "示例值"
+  "email": "example@example.com"
 }
 ```
 
@@ -32,18 +30,10 @@
   "id": "456",
   "name": "张三",
   "email": "zhangsan@example.com",
-  "createdAt": "示例值"
+  "created": true,
+  "timestamp": "2024-01-01T00:00:00Z"
 }
 ```
-
-## 响应头
-
-- **Access-Control-Allow-Origin**: *
-- **Access-Control-Allow-Methods**: GET, POST, PUT, DELETE, OPTIONS
-- **Access-Control-Allow-Headers**: Content-Type, Authorization
-- **Content-Type**: application/json
-- **X-API-Version**: v1
-- **X-Response-Time**: {{responseTime}}ms
 
 ## 错误响应
 

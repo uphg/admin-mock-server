@@ -1,6 +1,6 @@
-# 获取用户列表
+# 获取用户列表（简单版）
 
-- **描述**: 获取用户列表
+- **描述**: 获取用户列表（简单版本）
 - **URL**: `/api/users`
 - **请求类型**: `GET`
 
@@ -45,10 +45,6 @@
 
 ## 响应头
 
-- **Access-Control-Allow-Origin**: *
-- **Access-Control-Allow-Methods**: GET, POST, PUT, DELETE, OPTIONS
-- **Access-Control-Allow-Headers**: Content-Type, Authorization
-- **X-Total-Count**: 100
 - **Content-Type**: application/json
 - **X-API-Version**: v1
 - **X-Response-Time**: {{responseTime}}ms

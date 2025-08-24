@@ -1,0 +1,46 @@
+{
+  "code": 200,
+  "msg": "Success",
+  "data": {
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwibmFtZSI6ImFkbWluIiwiaWF0IjoxNjk4NzQ4ODAwLCJleHAiOjE2OTg3NTYwMDB9.mock_token_signature",
+    "token_type": "Bearer",
+    "expires_in": 7200,
+    "user_info": {
+      "user_id": 1,
+      "username": "admin",
+      "nickname": "Super Administrator",
+      "email": "admin@example.com",
+      "phonenumber": "13800138000",
+      "avatar": "https://avatars.githubusercontent.com/u/1?v=4",
+      "status": "0",
+      "createTime": "2023-10-01 12:00:00",
+      "roles": [
+        {
+          "roleId": 1,
+          "roleName": "Super Administrator",
+          "roleKey": "admin"
+        }
+      ],
+      "permissions": [
+        "system:user:list",
+        "system:user:add",
+        "system:user:edit",
+        "system:user:delete",
+        "system:role:list",
+        "system:role:add",
+        "system:role:edit",
+        "system:role:delete",
+        "system:menu:list",
+        "system:menu:add",
+        "system:menu:edit",
+        "system:menu:delete",
+        "system:dict:list",
+        "system:dict:add",
+        "system:dict:edit",
+        "system:dict:delete",
+        "monitor:operlog:list",
+        "monitor:logininfor:list"
+      ]
+    }
+  }
+}

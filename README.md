@@ -1,6 +1,16 @@
 # Mock Server
 
-自动根据配置文件生成mock数据路由的服务。
+自动根据配置文件生成mock数据路由的服务
+
+## ✨ 最新更新
+
+**Mock 数据已优化！** 🎉
+- ✅ 移除了最外层的包装层（`code`、`msg`、`data`）
+- ✅ 直接返回数据内容，使用 HTTP 状态码处理错误
+- ✅ 标准化错误响应格式：`{"error": "ERROR_CODE", "message": "错误描述"}`
+- ✅ 新增管理后台专用配置和错误处理示例
+
+详细说明请查看：[Mock 数据优化说明](./MOCK_DATA_OPTIMIZATION.md)。
 
 ## 功能特性
 
@@ -20,26 +30,38 @@
 ### 1. 安装依赖
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 2. 启动服务
 
 ```bash
-# 使用默认配置文件 (mock.config.json)
+# 启动服务器
 npm start
-
-# 使用指定配置文件
-npm start -- custom.config.json
 
 # 开发模式（支持热更新）
 npm run dev
 
+# 启动管理后台服务（推荐）
+npm run admin
+
+# 管理后台开发模式
+npm run admin:dev
+
+# 运行测试
+npm test
+
+# 测试优化后的 API
+npm run test:api
+
 # 生成API文档
 npm run docs:generate
 
-# 监听模式生成文档
-npm run docs:generate:watch
+# 优化 Mock 数据（移除包装层）
+npm run optimize:data
+
+# 恢复原始数据
+npm run restore:data
 ```
 
 ### 3. 访问示例
@@ -162,10 +184,10 @@ Mock Server 支持根据路由配置自动生成API接口文档。
 
 ```bash
 # 生成文档
-npm run docs:generate
+pnpm run docs:generate
 
 # 监听模式，配置变更时自动重新生成
-npm run docs:generate:watch
+pnpm run docs:generate:watch
 ```
 
 ### 文档结构

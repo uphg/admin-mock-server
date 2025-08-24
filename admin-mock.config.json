@@ -1,0 +1,223 @@
+{
+  "port": 3002,
+  "baseUrl": "/api",
+  "delay": 0,
+  "cors": true,
+  "mockDir": "./data",
+  "routeDefaults": [
+    {
+      "name": "api-headers",
+      "description": "API通用响应头配置",
+      "config": {
+        "headers": {
+          "Content-Type": "application/json",
+          "X-API-Version": "v1",
+          "X-Response-Time": "{{responseTime}}ms"
+        }
+      },
+      "excludes": ["/api/errors/*"]
+    },
+    {
+      "name": "auth-headers",
+      "description": "认证相关接口头部配置",
+      "config": {
+        "headers": {
+          "X-Auth-Required": "true"
+        }
+      },
+      "includes": ["/api/auth/*", "/api/system/*", "/api/monitor/*"]
+    }
+  ],
+  "routes": [
+    {
+      "name": "用户登录",
+      "path": "/auth/login",
+      "method": "POST",
+      "description": "用户登录接口",
+      "responseFile": "auth/login.json",
+      "statusCode": 200
+    },
+    {
+      "name": "登录失败示例",
+      "path": "/auth/login-error",
+      "method": "POST",
+      "description": "登录失败错误示例",
+      "responseFile": "errors/login-failed.json",
+      "statusCode": 401
+    },
+    {
+      "name": "刷新Token",
+      "path": "/auth/refresh",
+      "method": "POST",
+      "description": "刷新访问令牌",
+      "responseFile": "auth/refresh.json",
+      "statusCode": 200
+    },
+    {
+      "name": "未授权访问示例",
+      "path": "/auth/unauthorized",
+      "method": "GET",
+      "description": "未授权访问错误示例",
+      "responseFile": "errors/unauthorized.json",
+      "statusCode": 401
+    },
+    {
+      "name": "获取用户列表",
+      "path": "/system/user/list",
+      "method": "GET",
+      "description": "获取系统用户列表",
+      "responseFile": "system/user-list.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取用户详情",
+      "path": "/system/user/:id",
+      "method": "GET",
+      "description": "根据ID获取用户详情",
+      "responseFile": "system/user-detail.json",
+      "statusCode": 200
+    },
+    {
+      "name": "用户不存在示例",
+      "path": "/system/user/999",
+      "method": "GET",
+      "description": "用户不存在错误示例",
+      "responseFile": "errors/user-not-found.json",
+      "statusCode": 404
+    },
+    {
+      "name": "创建用户",
+      "path": "/system/user",
+      "method": "POST",
+      "description": "创建新用户",
+      "statusCode": 201,
+      "response": {
+        "userId": 123,
+        "username": "{{body.username}}",
+        "nickname": "{{body.nickname}}",
+        "email": "{{body.email}}",
+        "status": "0",
+        "createTime": "2024-01-20 10:30:00"
+      }
+    },
+    {
+      "name": "参数验证错误示例",
+      "path": "/system/user/validation-error",
+      "method": "POST",
+      "description": "参数验证错误示例",
+      "responseFile": "errors/validation-error.json",
+      "statusCode": 400
+    },
+    {
+      "name": "获取角色列表",
+      "path": "/system/role/list",
+      "method": "GET",
+      "description": "获取系统角色列表",
+      "responseFile": "system/role-list.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取角色详情",
+      "path": "/system/role/:id",
+      "method": "GET",
+      "description": "根据ID获取角色详情",
+      "responseFile": "system/role-detail.json",
+      "statusCode": 200
+    },
+    {
+      "name": "权限不足示例",
+      "path": "/system/role/forbidden",
+      "method": "DELETE",
+      "description": "权限不足错误示例",
+      "responseFile": "errors/forbidden.json",
+      "statusCode": 403
+    },
+    {
+      "name": "获取菜单树",
+      "path": "/system/menu/tree",
+      "method": "GET",
+      "description": "获取系统菜单树结构",
+      "responseFile": "system/menu-tree.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取字典数据",
+      "path": "/system/dict/data/:type",
+      "method": "GET",
+      "description": "根据类型获取字典数据",
+      "responseFile": "system/dict-data.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取字典类型列表",
+      "path": "/system/dict/type/list",
+      "method": "GET",
+      "description": "获取字典类型列表",
+      "responseFile": "system/dict-type-list.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取操作日志",
+      "path": "/monitor/operlog/list",
+      "method": "GET",
+      "description": "获取系统操作日志列表",
+      "responseFile": "monitor/operlog-list.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取登录日志",
+      "path": "/monitor/logininfor/list",
+      "method": "GET",
+      "description": "获取用户登录日志列表",
+      "responseFile": "monitor/logininfor-list.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取产品列表",
+      "path": "/products",
+      "method": "GET",
+      "description": "获取产品列表",
+      "responseFile": "products.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取产品详情",
+      "path": "/products/:id",
+      "method": "GET",
+      "description": "根据ID获取产品详情",
+      "responseFile": "product-detail.json",
+      "statusCode": 200
+    },
+    {
+      "name": "获取用户列表（简单版）",
+      "path": "/users",
+      "method": "GET",
+      "description": "获取用户列表（简单版本）",
+      "responseFile": "users.json",
+      "statusCode": 200
+    },
+    {
+      "name": "健康检查",
+      "path": "/health",
+      "method": "GET",
+      "description": "服务健康检查",
+      "statusCode": 200,
+      "response": {
+        "status": "ok",
+        "timestamp": "2024-01-20T10:30:00.000Z",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "服务器错误示例",
+      "path": "/error/server",
+      "method": "GET",
+      "description": "服务器内部错误示例",
+      "statusCode": 500,
+      "response": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "服务器内部错误"
+      }
+    }
+  ]
+}

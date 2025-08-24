@@ -1,0 +1,44 @@
+[
+  {
+    "dictCode": 10,
+    "dictSort": 1,
+    "dictLabel": "Male",
+    "dictValue": "1",
+    "dictType": "sys_user_sex",
+    "cssClass": "",
+    "listClass": "primary",
+    "isDefault": "Y",
+    "status": "0",
+    "createTime": "2023-10-01 12:00:00",
+    "updateTime": "2023-11-01 10:30:00",
+    "remark": "Male gender"
+  },
+  {
+    "dictCode": 11,
+    "dictSort": 2,
+    "dictLabel": "Female",
+    "dictValue": "2",
+    "dictType": "sys_user_sex",
+    "cssClass": "",
+    "listClass": "danger",
+    "isDefault": "N",
+    "status": "0",
+    "createTime": "2023-10-01 12:01:00",
+    "updateTime": "2023-11-01 10:31:00",
+    "remark": "Female gender"
+  },
+  {
+    "dictCode": 12,
+    "dictSort": 3,
+    "dictLabel": "Unknown",
+    "dictValue": "0",
+    "dictType": "sys_user_sex",
+    "cssClass": "",
+    "listClass": "info",
+    "isDefault": "N",
+    "status": "0",
+    "createTime": "2023-10-01 12:02:00",
+    "updateTime": "2023-11-01 10:32:00",
+    "remark": "Unknown gender"
+  }
+]

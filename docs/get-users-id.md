@@ -1,7 +1,7 @@
-# 获取用户详情
+# /users/:id
 
-- **描述**: 根据ID获取用户详情
-- **URL**: `/api/users/:id`
+- **描述**: 获取用户详情
+- **URL**: `/api/v1/users/:id`
 - **请求类型**: `GET`
 
 ## 路径参数
@@ -17,18 +17,12 @@
   "id": "123",
   "name": "用户123",
   "email": "user123@example.com",
-  "createdAt": "2024-01-01T00:00:00Z"
+  "profile": {
+    "age": 25,
+    "city": "北京"
+  }
 }
 ```
-
-## 响应头
-
-- **Content-Type**: application/json
-- **X-API-Version**: v1
-- **X-Response-Time**: {{responseTime}}ms
-- **Access-Control-Allow-Origin**: *
-- **Access-Control-Allow-Methods**: GET, POST, PUT, DELETE, OPTIONS
-- **Access-Control-Allow-Headers**: Content-Type, Authorization
 
 ## 错误响应
 

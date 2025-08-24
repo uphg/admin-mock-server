@@ -7,10 +7,15 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
+    "admin": "node src/index.js admin-mock.config.json",
+    "admin:dev": "node --watch src/index.js admin-mock.config.json",
     "test": "node --test tests/**/*.test.js",
     "test:watch": "node --test --watch tests/**/*.test.js",
     "docs:generate": "node src/generateDocs.js",
-    "docs:generate:watch": "node --watch src/generateDocs.js"
+    "docs:generate:watch": "node --watch src/generateDocs.js",
+    "optimize:data": "node scripts/optimize-mock-data.js",
+    "restore:data": "rm -rf data && cp -r data-backup data",
+    "test:api": "node scripts/test-optimized-api.js"
   },
   "keywords": [
     "mock",
@@ -34,5 +39,10 @@
   "devDependencies": {
     "chokidar": "^4.0.3",
     "supertest": "^7.1.4"
+  },
+  "packageManager": "pnpm@8.0.0",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
   }
 }

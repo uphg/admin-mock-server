@@ -3,7 +3,6 @@
 - **描述**: 获取产品列表
 - **URL**: `/api/products`
 - **请求类型**: `GET`
-- **响应延迟**: 500ms
 
 ## 响应示例
 
@@ -50,13 +49,9 @@
 
 ## 响应头
 
-- **Access-Control-Allow-Origin**: *
-- **Access-Control-Allow-Methods**: GET, POST, PUT, DELETE, OPTIONS
-- **Access-Control-Allow-Headers**: Content-Type, Authorization
 - **Content-Type**: application/json
 - **X-API-Version**: v1
 - **X-Response-Time**: {{responseTime}}ms
-- **X-Slow-Response**: true
 
 ## 错误响应
 

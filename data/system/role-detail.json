@@ -1,0 +1,16 @@
+{
+  "roleId": 1,
+  "roleName": "Super Administrator",
+  "roleKey": "admin",
+  "roleSort": 1,
+  "status": "0",
+  "delFlag": "0",
+  "createTime": "2023-10-01 12:00:00",
+  "updateTime": "2023-12-01 10:30:00",
+  "remark": "Super administrator with full system access",
+  "dataScope": "1",
+  "menuCheckStrictly": true,
+  "deptCheckStrictly": true,
+  "menuIds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 100, 101, 102],
+  "deptIds": [100, 101, 102, 103, 104, 105]
+}

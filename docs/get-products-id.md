@@ -1,9 +1,8 @@
 # 获取产品详情
 
-- **描述**: 获取产品详情
+- **描述**: 根据ID获取产品详情
 - **URL**: `/api/products/:id`
 - **请求类型**: `GET`
-- **响应延迟**: 1000ms
 
 ## 路径参数
 
@@ -70,10 +69,6 @@
 - **Content-Type**: application/json
 - **X-API-Version**: v1
 - **X-Response-Time**: {{responseTime}}ms
-- **X-Slow-Response**: true
-- **Access-Control-Allow-Origin**: *
-- **Access-Control-Allow-Methods**: GET, POST, PUT, DELETE, OPTIONS
-- **Access-Control-Allow-Headers**: Content-Type, Authorization
 
 ## 错误响应
 
